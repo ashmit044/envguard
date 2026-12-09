@@ -77,6 +77,24 @@ repos:
 
 Then run `pre-commit install`. The hook checks staged paths, not working-tree contents, so it catches force-added files even when ignore rules exist.
 
+### Run EnvGuard in GitHub Actions
+
+Add EnvGuard as a CI check to reject local dotenv files that are tracked or not ignored:
+
+```yaml
+name: Environment file policy
+on: [push, pull_request]
+
+jobs:
+  envguard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ashmit044/envguard@main
+```
+
+For a monorepo, pass the application directory with `with: { path: services/api }`. Pin the action to a reviewed commit SHA for stricter supply-chain control.
+
 ## Scope and limitations
 
 - Local names such as `.env`, `.env.local`, `.envrc`, and `settings.env` are flagged. Common templates ending in `.example`, `.sample`, `.template`, or `.dist` are allowed.

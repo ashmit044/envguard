@@ -1,0 +1,19 @@
+name: EnvGuard
+description: Block tracked or unignored local environment files in a repository.
+inputs:
+  path:
+    description: Repository or monorepo directory to audit, relative to the checkout.
+    required: false
+    default: .
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v7
+      with:
+        python-version: "3.12"
+    - name: Audit environment-file exposure
+      shell: bash
+      env:
+        REPOSITORY_PATH: ${{ inputs.path }}
+        PYTHONPATH: ${{ github.action_path }}/src
+      run: python -m envguard.cli audit "$REPOSITORY_PATH"
