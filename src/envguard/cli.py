@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
 from envguard import __version__
@@ -59,7 +60,10 @@ def main() -> int:
             print("OK: no local environment files are staged.")
         return 1 if staged else 0
     except EnvGuardError as exc:
-        print(f"envguard: {exc}")
+        if args.json:
+            print(json.dumps({"error": str(exc)}))
+        else:
+            print(f"envguard: {exc}", file=sys.stderr)
         return 2
 
 

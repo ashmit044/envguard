@@ -78,7 +78,19 @@ class CliTests(unittest.TestCase):
         result = self.run_cli("audit")
 
         self.assertEqual(result.returncode, 2)
-        self.assertIn("Could not read .envguard.json", result.stdout)
+        self.assertEqual(result.stdout, "")
+        self.assertIn("Could not read .envguard.json", result.stderr)
+
+    def test_invalid_policy_returns_json_error_for_both_commands(self):
+        (self.root / ".envguard.json").write_text("{", encoding="utf-8")
+
+        for command in ("audit", "check-staged"):
+            with self.subTest(command=command):
+                result = self.run_cli(command, "--json")
+
+                self.assertEqual(result.returncode, 2)
+                self.assertEqual(result.stderr, "")
+                self.assertIn("Could not read .envguard.json", json.loads(result.stdout)["error"])
 
 
 if __name__ == "__main__":

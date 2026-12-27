@@ -42,6 +42,9 @@ envguard audit --json
 envguard check-staged --json
 ```
 
+With `--json`, inspection errors return a JSON object containing `error` on stdout.
+Without `--json`, error messages go to stderr.
+
 ### Customize filename conventions
 
 Repositories with additional local credential-file conventions can add a
